@@ -1,0 +1,4 @@
+# 未加密的客戶資料不可以提交
+data.json
+img/
+node_modules/

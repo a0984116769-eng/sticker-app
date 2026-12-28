@@ -4,7 +4,7 @@
 // - 其他檔案與 data.enc（加密資料）：先用快取，同時在背景更新，下次打開就是新的。
 // VERSION 由 tools/build.mjs 自動更新，不用手動改。
 
-var VERSION = "b35e2fc622";
+var VERSION = "1a5250b463";
 var CACHE = "sticker-" + VERSION;
 var FILES = ["./", "pwa.js", "pwa.css", "data.enc", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];

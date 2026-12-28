@@ -95,7 +95,7 @@
     var f = document.createElement("footer");
     f.className = "pwa-foot";
     var t = document.createElement("span");
-    t.textContent = "資料更新日期：" + day;
+    t.textContent = "檔案日期：" + day;
     var b = document.createElement("button");
     b.type = "button"; b.textContent = "鎖定這支手機";
     b.onclick = function () { dropKey().then(function () { location.reload(); }); };

@@ -91,7 +91,7 @@ dialog::backdrop{background:#000a}
 .band::after{content:"";position:absolute;inset:0;border-inline:1px solid #0006;background:linear-gradient(#0008,#fff5 26%,#0000 48%,#0009)}
 .along{top:40px;height:40px;width:104px}.along.head{left:83px}.along.mid{left:calc(50% - 52px)}.along img{position:absolute;left:50%;top:50%;width:40px;height:104px;max-width:none;transform:translate(-50%,-50%) rotate(-90deg)}
 .pipe em{position:absolute;top:28px;width:40px;height:64px;overflow:hidden;font-style:normal}.pipe em span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font-weight:900;line-height:1;color:#25282a;white-space:nowrap}
-.pipe em.mid{left:calc(50% - 20px)}.pipe em.mid.both{left:calc(50% + 32px)}.pipe em.head{left:78px}.pipe em.head.both{left:186px}.std em.head{left:144px}.std em.head.both{left:246px}.std .along.head{left:143px}.band.head.far{left:auto;right:76px}.band.head.sec{left:160px}.stk5{transform:rotate(-90deg);font-size:14px}.band.head~em.mid{left:max(50% - 20px,166px)}
+.pipe em.mid{left:calc(50% - 20px)}.pipe em.mid.both{left:calc(50% + 32px)}.pipe em.head{left:78px}.pipe em.head.both{left:186px}.std em.head{left:144px}.std em.head.both{left:246px}.std .along.head{left:143px}.band.head.far{left:auto;right:76px}.band.head.sec{left:160px}.std .band.head.sec{left:226px}.std.lt .band.mid.both{left:calc(50% - 88px)}.std.lt .band.sq.mid.both{left:calc(50% - 90px)}.std.lt .band.sq.mid.both~em.mid.both{left:calc(50% + 56px)}.stk5{transform:rotate(-90deg);font-size:14px}.band.head~em.mid{left:max(50% - 20px,166px)}
 /* 橫桿上的貼紙方向與主架相反（轉 180 度）；特殊貼法（直貼、方形、直式）不變 */
 .led .band:not(.sq):not(.tall) img{transform:translate(-50%,-50%) rotate(90deg) translateX(23%)}.led .stk5{transform:rotate(90deg)}
 /* 滾字一律與同一支桿件上的貼紙同方向 */
@@ -155,7 +155,8 @@ const DISC=(x,hv)=>`<svg class="disc" style="left:${x}" viewBox="0 0 28 120" ari
 const parts=(s,k)=>{const n=s.name||'',p=s.pos||'';if(/主架/.test(n))return[['std','主架']];if(/橫桿/.test(n))return[['led','橫桿']];if(s.duty=='重型'&&!/橫桿/.test(p))return[['std','主架']];
   if(/主\D{0,2}\d張/.test(p)&&/橫\D{0,2}\d張/.test(p))return[['std','主架'],['led','橫桿']]; // 例：主1張、橫2張
   if(/主架/.test(p)&&/橫桿/.test(p))return place(s).at.length>1?[k=='head'?['std','主架']:['led','橫桿']]:[['led','橫桿'],['std','主架']];
-  return/^主/.test(p)||/主架/.test(p)?[['std','主架']]:[['led',/橫桿/.test(p)?'橫桿':'以橫桿示意']]};
+  if(/^主/.test(p)||/主架/.test(p))return[['std','主架']];if(/橫桿/.test(p))return[['led','橫桿']];
+  return k?[['std','主架'],['led','橫桿']]:[['led','以橫桿示意']]}; // 只寫貼頭邊／貼中間：主架、橫桿都貼同樣位置
 // 重型：主架 Ø60.2、橫桿 Ø48.6；輕型：主架 Ø48.6、橫桿 Ø42.7（實固官網規格）。195mm 長貼紙是重型主架用
 function pipe(s,st){const p=place(s),raw=st.text&&!/^[×X]$/.test(st.text)?st.text:'滾字',len=[...raw].reduce((a,c)=>a+(c.charCodeAt()<256?.62:1),0),txt=`<span style="font-size:${Math.min(26,53/len).toFixed(1)}px">${E(raw)}</span>`; // 滾字和貼紙一樣繞著管子
 
